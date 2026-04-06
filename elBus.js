@@ -1,7 +1,7 @@
 let correoCorrecto = "albertico@gmail.com";
-let asientoCorrecto = "7";
+let asientoCorrecto = Math.floor(Math.random()*10)+1;
 
-//aqui vamos acontar los intentos que hace el usuario
+//aqui vamos a contar los intentos que hace el usuario
 let intentos = 0;
 
 function ingresar() {
@@ -13,8 +13,9 @@ function ingresar() {
     // le decimos que le atina al bus correecto puede subir
     if (intentos < 3) {
 
-        if (correo === correoCorrecto && asiento === asientoCorrecto) {  // validamos los daots del usuario
+        if (correo === correoCorrecto && Number(asiento)=== asientoCorrecto) {  // validamos los daots del usuario
             mensaje.textContent = "Bus correcto, buen viaje";
+            mensaje.style.color="green"
             return;
         } 
         
@@ -22,9 +23,11 @@ function ingresar() {
             intentos++;
 
             if (intentos === 3) {
-                mensaje.textContent = "Perdiste el viaje";
+                mensaje.textContent = "Perdiste el viaje :(";
+                mensaje.style.color="red"
             } else {
                 mensaje.textContent = " Datos incorrectos. Intento " + intentos;
+                mensaje.style.color="blue"
             }
         }
     }
